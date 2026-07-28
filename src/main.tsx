@@ -2,15 +2,32 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Provider } from 'react-redux';
 import { PersistGate } from 'redux-persist/integration/react';
-import './index.css';
-import App from './App.tsx';
-import { store, persistor } from './store';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import '@/index.css';
+// import App from '@/App.tsx';
+import { store, persistor } from '@/store';
+import HomeScreen from '@/pages/HomeScreen.tsx';
+import ConsultationsPage from '@/pages/ConsultationsPage.tsx';
+import AppointmentsPage from '@/pages/AppointmentsPage.tsx';
+import PatientsPage from '@/pages/PatientsPage.tsx';
+import SettingsPage from '@/pages/SettingsPage.tsx';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <Provider store={store}>
       <PersistGate loading={null} persistor={persistor}>
-        <App />
+        <BrowserRouter>
+          <Routes>
+            <Route path="/" element={<Navigate to="/home" replace />} />
+            <Route path="/home" element={<HomeScreen />}>
+              <Route index element={<Navigate to="consultation" replace />} />
+              <Route path="consultation" element={<ConsultationsPage />} />
+              <Route path="appointments" element={<AppointmentsPage />} />
+              <Route path="patients" element={<PatientsPage />} />
+              <Route path="settings" element={<SettingsPage />} />
+            </Route>
+          </Routes>
+        </BrowserRouter>
       </PersistGate>
     </Provider>
   </StrictMode>,

@@ -6,9 +6,9 @@
 import {
   secureLocalStorage,
   secureSessionStorage,
-} from '../utils/secureStorage';
-import { logger } from '../utils/logger';
-import { useAppDispatch, useAppSelector } from '../store/hooks';
+} from '@/utils/secureStorage';
+import { logger } from '@/utils/logger';
+import { useAppDispatch, useAppSelector } from '@/store/hooks';
 
 // ============================================
 // Secure Storage Examples
@@ -105,7 +105,7 @@ export function loggerExamples() {
 // Environment Configuration Examples
 // ============================================
 
-import { config } from '../config/environment';
+import { config } from '@/config/environment';
 
 export function environmentExamples() {
   // Check environment

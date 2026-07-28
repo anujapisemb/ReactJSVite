@@ -9,7 +9,7 @@ import {
   PURGE,
   REGISTER,
 } from 'redux-persist';
-import { secureLocalStorage } from '../utils/secureStorage';
+import { secureLocalStorage } from '@/utils/secureStorage';
 
 /**
  * Secure storage adapter for redux-persist

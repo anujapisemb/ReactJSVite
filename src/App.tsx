@@ -1,11 +1,11 @@
 import { useState } from 'react';
-import { useAppDispatch, useAppSelector } from './store/hooks';
+import { useAppDispatch, useAppSelector } from '@/store/hooks';
 import {
   secureLocalStorage,
   secureSessionStorage,
-} from './utils/secureStorage';
-import { logger } from './utils/logger';
-import './App.css';
+} from '@/utils/secureStorage';
+import { logger } from '@/utils/logger';
+import '@/App.css';
 
 function App() {
   const [localCount, setLocalCount] = useState(0);
