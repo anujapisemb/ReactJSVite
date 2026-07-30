@@ -4,6 +4,8 @@ import { useNavigate } from 'react-router-dom';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
+import { useAppDispatch } from '@/store/hooks';
+import { signIn } from '@/store/authSlice';
 
 interface SignInFormValues {
   email: string;
@@ -32,13 +34,15 @@ function validate(values: SignInFormValues): SignInFormErrors {
 
 function SignInPage() {
   const navigate = useNavigate();
+  const dispatch = useAppDispatch();
 
   const { values, errors, handleChange, handleSubmit } =
     useFormik<SignInFormValues>({
       initialValues: { email: '', password: '' },
       validate,
-      onSubmit: () => {
-        navigate('/home');
+      onSubmit: (formValues) => {
+        dispatch(signIn(formValues));
+        navigate('/home', { replace: true });
       },
     });
 

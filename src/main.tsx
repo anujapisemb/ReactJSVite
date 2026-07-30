@@ -12,6 +12,8 @@ import ConsultationsPage from '@/pages/ConsultationsPage.tsx';
 import AppointmentsPage from '@/pages/AppointmentsPage.tsx';
 import PatientsPage from '@/pages/PatientsPage.tsx';
 import SettingsPage from '@/pages/SettingsPage.tsx';
+import RequireAuth from '@/components/RequireAuth';
+import GuestOnly from '@/components/GuestOnly';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
@@ -20,13 +22,17 @@ createRoot(document.getElementById('root')!).render(
         <BrowserRouter>
           <Routes>
             <Route path="/" element={<Navigate to="/sign-in" replace />} />
-            <Route path="/sign-in" element={<SignInPage />} />
-            <Route path="/home" element={<HomeScreen />}>
-              <Route index element={<Navigate to="consultation" replace />} />
-              <Route path="consultation" element={<ConsultationsPage />} />
-              <Route path="appointments" element={<AppointmentsPage />} />
-              <Route path="patients" element={<PatientsPage />} />
-              <Route path="settings" element={<SettingsPage />} />
+            <Route element={<GuestOnly />}>
+              <Route path="/sign-in" element={<SignInPage />} />
+            </Route>
+            <Route element={<RequireAuth />}>
+              <Route path="/home" element={<HomeScreen />}>
+                <Route index element={<Navigate to="consultation" replace />} />
+                <Route path="consultation" element={<ConsultationsPage />} />
+                <Route path="appointments" element={<AppointmentsPage />} />
+                <Route path="patients" element={<PatientsPage />} />
+                <Route path="settings" element={<SettingsPage />} />
+              </Route>
             </Route>
           </Routes>
         </BrowserRouter>

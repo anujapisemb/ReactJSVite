@@ -10,6 +10,7 @@ import {
   REGISTER,
 } from 'redux-persist';
 import { secureLocalStorage } from '@/utils/secureStorage';
+import authReducer from './authSlice';
 
 /**
  * Secure storage adapter for redux-persist
@@ -45,8 +46,9 @@ const secureStorage = {
 const persistConfig = {
   key: 'root',
   storage: secureStorage,
-  // Only persist in non-test environments
-  ...(import.meta.env.MODE !== 'test' ? {} : { blacklist: [] }),
+  // authSlice.ts persists its own initLoginCalled flag directly via secureLocalStorage,
+  // so it's excluded here to avoid double-writing under the redux-persist 'root' key
+  blacklist: ['auth'],
 };
 
 // Create a sample reducer - replace with your actual reducers
@@ -67,6 +69,7 @@ const sampleReducer = (
 const rootReducer = combineReducers({
   // Add your reducers here
   sample: sampleReducer,
+  auth: authReducer,
 });
 
 const persistedReducer = persistReducer(persistConfig, rootReducer);

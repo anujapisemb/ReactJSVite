@@ -3,15 +3,19 @@ import { NavLink, useNavigate } from 'react-router-dom';
 
 import { navItems } from '@/components/sidebarNavItems';
 import { Button } from '@/components/ui/button';
+import { useAppDispatch } from '@/store/hooks';
+import { signOut } from '@/store/authSlice';
 
 function Sidebar() {
   const [collapsed, setCollapsed] = useState(false);
   const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
   const navigate = useNavigate();
+  const dispatch = useAppDispatch();
 
   const handleLogout = () => {
     setShowLogoutConfirm(false);
-    navigate('/sign-in');
+    dispatch(signOut());
+    navigate('/sign-in', { replace: true });
   };
 
   return (
