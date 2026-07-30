@@ -6,6 +6,7 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import '@/index.css';
 // import App from '@/App.tsx';
 import { store, persistor } from '@/store';
+import SignInPage from '@/pages/SignInPage.tsx';
 import HomeScreen from '@/pages/HomeScreen.tsx';
 import ConsultationsPage from '@/pages/ConsultationsPage.tsx';
 import AppointmentsPage from '@/pages/AppointmentsPage.tsx';
@@ -18,7 +19,8 @@ createRoot(document.getElementById('root')!).render(
       <PersistGate loading={null} persistor={persistor}>
         <BrowserRouter>
           <Routes>
-            <Route path="/" element={<Navigate to="/home" replace />} />
+            <Route path="/" element={<Navigate to="/sign-in" replace />} />
+            <Route path="/sign-in" element={<SignInPage />} />
             <Route path="/home" element={<HomeScreen />}>
               <Route index element={<Navigate to="consultation" replace />} />
               <Route path="consultation" element={<ConsultationsPage />} />

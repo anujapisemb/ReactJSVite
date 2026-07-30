@@ -1,10 +1,18 @@
 import { useState } from 'react';
-import { NavLink } from 'react-router-dom';
+import { NavLink, useNavigate } from 'react-router-dom';
 
 import { navItems } from '@/components/sidebarNavItems';
+import { Button } from '@/components/ui/button';
 
 function Sidebar() {
   const [collapsed, setCollapsed] = useState(false);
+  const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    setShowLogoutConfirm(false);
+    navigate('/sign-in');
+  };
 
   return (
     <aside
@@ -42,6 +50,7 @@ function Sidebar() {
       <button
         type="button"
         title={collapsed ? 'Logout' : undefined}
+        onClick={() => setShowLogoutConfirm(true)}
         className="w-full flex items-center gap-3 px-5 py-2.5 mb-2 text-orange-600 border-l-2 border-transparent hover:bg-secondary-400 transition-colors"
       >
         <svg
@@ -83,6 +92,34 @@ function Sidebar() {
           />
         </svg>
       </button>
+
+      {showLogoutConfirm && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
+          <div className="w-full max-w-md bg-white rounded-lg shadow-lg p-6">
+            <h2 className="text-xl font-bold text-grey-900">Logout</h2>
+            <p className="mt-3 text-grey-600">
+              Are you sure you want to logout?
+            </p>
+
+            <div className="mt-5 pt-5 border-t border-grey-200 flex items-center justify-end gap-3">
+              <Button
+                type="button"
+                onClick={() => setShowLogoutConfirm(false)}
+                className="w-auto bg-white text-primary-600 border border-primary-400 shadow-none hover:bg-primary-100"
+              >
+                Cancel
+              </Button>
+              <Button
+                type="button"
+                onClick={handleLogout}
+                className="w-auto bg-red-500 text-grey-100 hover:bg-red-600"
+              >
+                Logout
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
     </aside>
   );
 }
