@@ -9,6 +9,7 @@ import { store, persistor } from '@/store';
 import SignInPage from '@/pages/SignInPage.tsx';
 import HomeScreen from '@/pages/HomeScreen.tsx';
 import ConsultationsPage from '@/pages/ConsultationsPage.tsx';
+import NewConsultationPage from '@/pages/NewConsultationPage.tsx';
 import AppointmentsPage from '@/pages/AppointmentsPage.tsx';
 import PatientsPage from '@/pages/PatientsPage.tsx';
 import SettingsPage from '@/pages/SettingsPage.tsx';
@@ -29,6 +30,10 @@ createRoot(document.getElementById('root')!).render(
               <Route path="/home" element={<HomeScreen />}>
                 <Route index element={<Navigate to="consultation" replace />} />
                 <Route path="consultation" element={<ConsultationsPage />} />
+                <Route
+                  path="consultation/new"
+                  element={<NewConsultationPage />}
+                />
                 <Route path="appointments" element={<AppointmentsPage />} />
                 <Route path="patients" element={<PatientsPage />} />
                 <Route path="settings" element={<SettingsPage />} />

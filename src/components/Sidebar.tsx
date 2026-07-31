@@ -1,16 +1,18 @@
 import { useState } from 'react';
-import { NavLink, useNavigate } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 
 import { navItems } from '@/components/sidebarNavItems';
 import { Button } from '@/components/ui/button';
 import { useAppDispatch } from '@/store/hooks';
 import { signOut } from '@/store/authSlice';
+import { useTabs } from '@/context/TabsContext';
 
 function Sidebar() {
   const [collapsed, setCollapsed] = useState(false);
   const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
+  const { activePath, openTab } = useTabs();
 
   const handleLogout = () => {
     setShowLogoutConfirm(false);
@@ -26,28 +28,31 @@ function Sidebar() {
     >
       <nav className="flex-1 py-4">
         <ul className="flex flex-col gap-1">
-          {navItems.map((item) => (
-            <li key={item.label}>
-              <NavLink
-                to={item.path}
-                title={collapsed ? item.label : undefined}
-                className={({ isActive }) =>
-                  `w-full flex items-center gap-3 px-5 py-2.5 transition-colors ${
+          {navItems.map((item) => {
+            const isActive = item.path === activePath;
+
+            return (
+              <li key={item.label}>
+                <button
+                  type="button"
+                  onClick={() => openTab(item.path, item.label)}
+                  title={collapsed ? item.label : undefined}
+                  className={`w-full flex items-center gap-3 px-5 py-2.5 transition-colors ${
                     isActive
                       ? 'bg-secondary-400 text-grey-100 border-primary-500'
                       : 'text-grey-300 border-transparent hover:bg-secondary-400 hover:text-grey-100'
-                  }`
-                }
-              >
-                {item.icon}
-                {!collapsed && (
-                  <span className="text-sm font-medium whitespace-nowrap">
-                    {item.label}
-                  </span>
-                )}
-              </NavLink>
-            </li>
-          ))}
+                  }`}
+                >
+                  {item.icon}
+                  {!collapsed && (
+                    <span className="text-sm font-medium whitespace-nowrap">
+                      {item.label}
+                    </span>
+                  )}
+                </button>
+              </li>
+            );
+          })}
         </ul>
       </nav>
 
