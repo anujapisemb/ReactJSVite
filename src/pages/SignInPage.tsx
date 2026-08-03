@@ -4,8 +4,9 @@ import { useNavigate } from 'react-router-dom';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
-import { useAppDispatch } from '@/store/hooks';
-import { signIn } from '@/store/authSlice';
+import { useAppDispatch, useAppSelector } from '@/store/hooks';
+import { loginUser } from '@/store/authSlice';
+import { logger } from '@/utils/logger';
 
 interface SignInFormValues {
   email: string;
@@ -35,14 +36,20 @@ function validate(values: SignInFormValues): SignInFormErrors {
 function SignInPage() {
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
+  const { status, error: submitError } = useAppSelector((state) => state.auth);
+  const isSubmitting = status === 'loading';
 
   const { values, errors, handleChange, handleSubmit } =
     useFormik<SignInFormValues>({
       initialValues: { email: '', password: '' },
       validate,
-      onSubmit: (formValues) => {
-        dispatch(signIn(formValues));
-        navigate('/home', { replace: true });
+      onSubmit: async (formValues) => {
+        try {
+          await dispatch(loginUser(formValues)).unwrap();
+          navigate('/home', { replace: true });
+        } catch (error) {
+          logger.error('Sign-in failed', error);
+        }
       },
     });
 
@@ -111,8 +118,14 @@ function SignInPage() {
             )}
           </div>
 
-          <Button type="submit" className={cn('mt-2')}>
-            Sign In
+          {submitError && (
+            <p role="alert" className="text-sm text-destructive">
+              {submitError}
+            </p>
+          )}
+
+          <Button type="submit" className={cn('mt-2')} disabled={isSubmitting}>
+            {isSubmitting ? 'Signing In...' : 'Sign In'}
           </Button>
         </form>
       </div>
