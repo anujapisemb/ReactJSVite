@@ -20,7 +20,8 @@ type NewConsultationFormErrors = Partial<
 
 const NAME_REGEX = /^[A-Za-z\s'-]+$/;
 const MRN_REGEX = /^[A-Za-z0-9-]+$/;
-
+// Formik calls this on every value change (and on mount, and on submit) with the current values.
+// It returns a NewConsultationFormErrors object where each key is only set if that field is invalid
 function validate(
   values: NewConsultationFormValues,
 ): NewConsultationFormErrors {
@@ -67,6 +68,7 @@ function NewConsultationPage() {
     errors,
     touched,
     submitCount,
+    isValid,
     handleChange,
     handleBlur,
     handleSubmit,
@@ -80,6 +82,7 @@ function NewConsultationPage() {
       confirmationGiven: false,
     },
     validate,
+    validateOnMount: true,
     onSubmit: (values: NewConsultationFormValues) => {
       console.log('Form submitted with values:', values);
       // Consultation start handling to be wired up later.
@@ -206,9 +209,13 @@ function NewConsultationPage() {
                 onClick={() => {
                   const input = dobInputRef.current;
                   if (!input) return;
-                  if (typeof input.showPicker === 'function') {
-                    input.showPicker();
-                  } else {
+                  try {
+                    if (typeof input.showPicker === 'function') {
+                      input.showPicker();
+                    } else {
+                      input.focus();
+                    }
+                  } catch {
                     input.focus();
                   }
                 }}
@@ -307,6 +314,7 @@ function NewConsultationPage() {
             </Button>
             <Button
               type="submit"
+              disabled={!isValid}
               className={cn(
                 'w-auto bg-linear-to-r from-sky-400 to-emerald-400 hover:opacity-90',
               )}
