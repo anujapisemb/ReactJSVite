@@ -9,6 +9,7 @@ import {
 import PatientAvatar from '@/components/PatientAvatar';
 import StatusBadge from '@/components/StatusBadge';
 import { mockConsultations, type Consultation } from '@/data/consultations';
+import { useTabs } from '@/context/TabsContext';
 
 interface ConsultationsTableProps {
   consultations?: Consultation[];
@@ -17,6 +18,12 @@ interface ConsultationsTableProps {
 function ConsultationsTable({
   consultations = mockConsultations,
 }: ConsultationsTableProps) {
+  const { openTab } = useTabs();
+
+  const handleRowClick = (consultation: Consultation) => {
+    openTab(`consultation/${consultation.id}`, consultation.patientName);
+  };
+
   return (
     <div className="overflow-hidden rounded-lg border border-grey-200 bg-white">
       <Table>
@@ -33,7 +40,11 @@ function ConsultationsTable({
 
         <TableBody>
           {consultations.map((consultation) => (
-            <TableRow key={consultation.id} className="border-grey-200">
+            <TableRow
+              key={consultation.id}
+              onClick={() => handleRowClick(consultation)}
+              className="cursor-pointer border-grey-200"
+            >
               <TableCell>
                 <div className="flex items-center gap-3">
                   <PatientAvatar name={consultation.patientName} />
@@ -59,6 +70,7 @@ function ConsultationsTable({
                   <button
                     type="button"
                     title="Add comment"
+                    onClick={(event) => event.stopPropagation()}
                     className="flex size-8 items-center justify-center rounded-md border border-primary-200 text-primary-500 transition-colors hover:bg-primary-100"
                   >
                     <svg
@@ -78,6 +90,7 @@ function ConsultationsTable({
                   <button
                     type="button"
                     title="Delete"
+                    onClick={(event) => event.stopPropagation()}
                     className="flex size-8 items-center justify-center rounded-md border border-primary-200 text-primary-500 transition-colors hover:bg-primary-100"
                   >
                     <svg

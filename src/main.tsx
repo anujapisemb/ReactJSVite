@@ -10,6 +10,7 @@ import SignInPage from '@/pages/SignInPage.tsx';
 import HomeScreen from '@/pages/HomeScreen.tsx';
 import ConsultationsPage from '@/pages/ConsultationsPage.tsx';
 import NewConsultationPage from '@/pages/NewConsultationPage.tsx';
+import ConsultationDetailsPage from '@/pages/ConsultationDetailsPage.tsx';
 import AppointmentsPage from '@/pages/AppointmentsPage.tsx';
 import PatientsPage from '@/pages/PatientsPage.tsx';
 import SettingsPage from '@/pages/SettingsPage.tsx';
@@ -33,6 +34,10 @@ createRoot(document.getElementById('root')!).render(
                 <Route
                   path="consultation/new"
                   element={<NewConsultationPage />}
+                />
+                <Route
+                  path="consultation/:id"
+                  element={<ConsultationDetailsPage />}
                 />
                 <Route path="appointments" element={<AppointmentsPage />} />
                 <Route path="patients" element={<PatientsPage />} />
